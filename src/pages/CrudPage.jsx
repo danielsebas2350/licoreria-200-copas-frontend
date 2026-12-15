@@ -1,3 +1,4 @@
+
 import { useEffect, useMemo, useState } from "react";
 import { useOutletContext } from "react-router-dom";
 import {
@@ -17,6 +18,16 @@ const permisosAcciones = {
     create: "products.create",
     update: "products.update",
     delete: "products.delete"
+  },
+  categories: {
+    create: "categories.create",
+    update: "categories.update",
+    delete: "categories.delete"
+  },
+  suppliers: {
+    create: "suppliers.create",
+    update: "suppliers.update",
+    delete: "suppliers.delete"
   },
   users: {
     create: "users.create",
@@ -242,7 +253,6 @@ export default function CrudPage({ module }) {
   }, [module.endpoint]);
 
   function obtenerValorColumna(row, columna) {
-    // Mostrar nombres en la tabla de permisos por rol.
     if (module.endpoint === "role-permissions") {
       if (columna === "idRol") {
         const rol = buscarPorId(
@@ -266,7 +276,6 @@ export default function CrudPage({ module }) {
       }
     }
 
-    // Mostrar nombres en la tabla de roles por usuario.
     if (module.endpoint === "user-roles") {
       if (columna === "idUsuario") {
         const usuario = buscarPorId(
